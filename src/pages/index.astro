@@ -1,16 +1,30 @@
 ---
----
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const posts = (await getCollection('journal', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<BaseLayout title="Salsa Journal — Culture, Diversity & Travel">
+  <section style="margin-bottom:28px;">
+    <h1 style="font-size:2rem; margin:0 0 8px;">Culture, Faith & Diversity Notes</h1>
+    <p style="color:#4b5563; margin:0;">
+      Jurnal perjalanan pribadi yang terbuka untuk kolaborasi destinasi, hotel, dan tourism board (2027).
+    </p>
+  </section>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px;">
+    {posts.map((post) => (
+      <article style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
+        <img src={post.data.coverUrl} alt={post.data.title} style="width:100%; height:150px; object-fit:cover;" />
+        <div style="padding:14px;">
+          <small style="color:#6b7280;">{post.data.region} · {post.data.category}</small>
+          <h2 style="font-size:1.05rem; margin:6px 0;">
+            <a href={`/journal/${post.id}`} style="text-decoration:none; color:inherit;">{post.data.title}</a>
+          </h2>
+          <p style="font-size:0.9rem; color:#4b5563; margin:0;">{post.data.excerpt}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

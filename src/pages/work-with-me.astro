@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Work With Me — Sponsorship & Travel Storytelling">
+  <h1>Partner With Me (2027)</h1>
+  <p>
+    Saya menulis esai perjalanan berbasis riset tentang budaya, keberagaman, dan kehidupan lokal—cocok untuk
+    hotel, pengelola kawasan, dan kampanye pariwisata.
+  </p>
+
+  <form action="https://api.web3forms.com/submit" method="POST" style="display:grid; gap:12px; max-width:480px; margin-top:20px;">
+     <input type="hidden" name="access_key" value="2c16cdd2-dcb0-4f09-9d00-b4386966a0de">
+    <input type="text" name="name" placeholder="Nama / Brand / Tourism Board" required style="padding:10px;" />
+    <input type="email" name="email" placeholder="Email resmi" required style="padding:10px;" />
+    <select name="region_target" style="padding:10px;">
+      <option value="Indonesia">Indonesia (Bali & sekitarnya)</option>
+      <option value="Asia">Asia</option>
+      <option value="Europe">Europe</option>
+    </select>
+    <textarea name="message" rows="5" placeholder="Ceritakan kampanye, jadwal, atau bentuk sponsorship..." required style="padding:10px;"></textarea>
+    <button type="submit" style="padding:12px; background:#111827; color:#fff; border:none; border-radius:6px; cursor:pointer;">
+      Kirim Proposal
+    </button>
+  </form>
+</BaseLayout>
