@@ -1,4 +1,21 @@
-# Astro Starter Kit: Minimal
+# Salsa Journal
+
+Situs jurnal berbasis Astro. Artikel dikelola lewat Decap CMS di `/admin/` dan disimpan sebagai Markdown di `src/content/journal`.
+
+## Menyiapkan admin di Vercel
+
+CMS sudah diarahkan ke repository GitHub `salsabilaf19/salsabilifee-journal` pada branch `main`. Vercel akan membangun ulang situs setelah CMS menyimpan perubahan ke GitHub.
+
+Decap CMS memerlukan OAuth server untuk login ke GitHub. Vercel hosting situs saja tidak menyediakan endpoint OAuth tersebut. Ikuti langkah berikut:
+
+1. Deploy OAuth provider yang mendukung Vercel Functions, misalnya [netlify-cms-oauth-provider-node](https://github.com/bericp1/netlify-cms-oauth-provider-node) yang direferensikan dokumentasi Decap. Atur environment variable provider sesuai README proyek tersebut: `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`, `ORIGIN` (domain situs Vercel), dan `COMPLETE_URL` (URL endpoint complete pada deployment OAuth provider).
+2. Buat GitHub OAuth App. **Authorization callback URL** harus menunjuk ke endpoint `complete` milik OAuth provider tersebut. Simpan Client ID dan Client Secret sebagai environment variable provider di Vercel OAuth deployment.
+3. Di `public/admin/config.yml`, tambahkan `base_url` pada `backend` dengan origin deployment OAuth provider, contohnya `https://nama-oauth.vercel.app`. Jangan masukkan GitHub Client Secret ke repository atau konfigurasi browser.
+4. Deploy ulang situs jurnal di Vercel. Buka `/admin/` dan login dengan akun GitHub yang punya akses tulis ke repository.
+
+Form admin mengikuti skema Astro. Gambar yang diunggah masuk ke `public/images/journal`; artikel draft tidak tampil di publik. CMS membuat commit ke GitHub dan Vercel membangun ulang situs setelah perubahan dipublikasikan.
+
+Untuk menjalankan admin lokal, jalankan `npm run dev` lalu buka `/admin/`. Login GitHub tetap memerlukan OAuth provider yang sudah dikonfigurasi.
 
 ```sh
 npm create astro@latest -- --template minimal

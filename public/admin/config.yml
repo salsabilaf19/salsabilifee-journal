@@ -1,0 +1,37 @@
+backend:
+  name: github
+  repo: salsabilaf19/salsabilifee-journal
+  branch: main
+
+media_folder: public/images/journal
+public_folder: /images/journal
+
+locale: id
+publish_mode: simple
+
+collections:
+  - name: journal
+    label: Jurnal
+    label_singular: Artikel
+    folder: src/content/journal
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} · {{date}} · {{category}}"
+    sort: date:desc
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: excerpt, label: Ringkasan, widget: text }
+      - name: category
+        label: Kategori
+        widget: select
+        options: [Culture, Religion, Diversity, "City Guide"]
+      - name: region
+        label: Wilayah
+        widget: select
+        options: [Indonesia, Asia, Europe, World]
+      - { name: date, label: Tanggal terbit, widget: date, format: "YYYY-MM-DD" }
+      - { name: coverUrl, label: Gambar sampul, widget: image }
+      - { name: draft, label: Simpan sebagai draft, widget: boolean, default: false, required: false }
+      - { name: body, label: Isi artikel, widget: markdown }
