@@ -10,12 +10,12 @@ export const ui = {
     'nav.stories': 'Stories',
     'nav.about': 'About',
     'nav.work': 'Work With Me',
-    'hero.title': 'Meridian Nomad by Salsa',
+    'hero.title': 'Nomad Meridian by Salsa',
   },
   id: {
     'nav.stories': 'Cerita',
     'nav.about': 'Tentang',
     'nav.work': 'Kolaborasi',
-    'hero.title': 'Meridian Nomad by Salsa',
+    'hero.title': 'Nomad Meridian by Salsa',
   },
 } as const;
