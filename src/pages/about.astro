@@ -1,98 +1,74 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/about.css';
 ---
 <BaseLayout
   title="About — Nomad Meridian by Salsa"
   description="Meet Salsabila, an AI software engineer and travel essayist based in Bali writing on faith, culture, and life between places."
 >
   <article class="about-page">
-    <div class="about-hero">
-      <img src="/images/salsa.jpg.jpeg" alt="Salsabila" class="about-photo" />
-      <div>
-        <h1 style="margin:0 0 6px; font-size:1.9rem;">Hi, I'm Salsa.</h1>
-        <p style="margin:0; color:var(--text-muted);">
-          AI software engineer & travel essayist based in Bali, Indonesia.
-        </p>
+    <div class="about-split">
+      <aside class="logo-column">
+        <div class="logo-card">
+          <img
+            src="/images/logo1.jpeg"
+            alt="Nomad Meridian by Salsa Logo"
+            class="brand-logo"
+          />
+          <div class="logo-philosophy">
+            <h2>The Logo Philosophy</h2>
+            <p class="philosophy-intro">
+              Every element in the Nomad Meridian mark reflects the balance between movement, grounding, and perspective.
+            </p>
+            <ul class="philosophy-list">
+              <li>
+                <strong>The Eagle</strong> - Symbolizes freedom, curiosity, and the courage to rise above boundaries to see life from a wider perspective.
+              </li>
+              <li>
+                <strong>The Coconut Tree</strong> - Represents nature, resilience, and rootedness. A quiet reminder of home and tropical serenity wherever the road leads.
+              </li>
+              <li>
+                <strong>The Meridian Lines</strong> - Mirror the globe and compass, tying together journeys, time zones, and the stories found in between.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <div class="bio-column">
+        <div class="about-hero">
+          <img src="/images/salsa.jpg.jpeg" alt="Salsabila" class="about-photo" />
+          <div>
+            <h1 class="about-title">Hi, I'm Salsa.</h1>
+            <p class="about-subtitle">
+              AI software engineer & travel essayist based in Bali, Indonesia.
+            </p>
+          </div>
+        </div>
+
+        <section class="about-section">
+          <p>
+            <strong>Nomad Meridian</strong> is my personal space for documenting life transitions,
+            faith, local culture, and the quiet perspectives you only notice when you slow down in a new place.
+            By day I build AI workflows and software; on the road and after hours, I write essays about how
+            cities and people hold space for diversity.
+          </p>
+          <p>
+            I started Nomad Meridian not just for my own reflections, but as a space for conversations and collaborations with fellow travelers,
+            local communities, hotels, and tourism boards in 2027.
+          </p>
+        </section>
+
+        <section class="about-focus">
+          <h2>Topics & Collaboration Focus</h2>
+          <ul>
+            <li>Cultural essays, faith & everyday diversity stories</li>
+            <li>Destination storytelling & slow travel notes (Indonesia, Asia & beyond)</li>
+            <li>Guest notes & shared perspectives with local and international travelers</li>
+          </ul>
+          <a href="/work-with-me" class="cta-link">Work With Me →</a>
+        </section>
       </div>
     </div>
-
-    <section style="margin-top:28px; line-height:1.7;">
-      <p>
-        <strong>Nomad Meridian</strong> is my personal space for documenting life transitions,
-        faith, local culture, and the quiet perspectives you only notice when you slow down in a new place.
-        By day I build AI workflows and software; on the road and after hours, I write essays about how
-        cities and people hold space for diversity.
-      </p>
-      <p>
-        I started Nomad Meridian not just for my own reflections, but as a space for conversations and collaborations with fellow travelers, 
-        local communities, hotels, and tourism boards in 2027.
-      </p>
-    </section>
-
-    <section style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border-color);">
-      <h2 style="font-size:1.15rem; margin:0 0 12px;">Topics & Collaboration Focus</h2>
-      <ul style="line-height:1.8; color:var(--text-muted); padding-left:20px; margin:0 0 20px;">
-        <li>Cultural essays, faith & everyday diversity stories</li>
-        <li>Destination storytelling & slow travel notes (Indonesia, Asia & beyond)</li>
-        <li>Guest notes & shared perspectives with local and international travelers</li>
-      </ul>
-      <a href="/work-with-me" class="cta-link">Work With Me →</a>
-    </section>
   </article>
-
-  <style>
-    .about-page {
-      padding: 8px 0 16px;
-      border: none !important;
-      background: transparent !important;
-    }
-
-    .about-hero {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .about-avatar,
-    .about-photo {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .about-avatar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.8rem;
-      background-color: #f3f4f6;
-      border: 1px solid var(--border-color);
-    }
-
-    .about-photo {
-      object-fit: cover;
-    }
-
-    :global(html.dark) .about-avatar {
-      background-color: #161b22;
-      border-color: #30363d;
-    }
-
-    .cta-link {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
-      background-color: var(--text-main);
-      color: var(--bg-page);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .cta-link:hover {
-      opacity: 0.9;
-    }
-  </style>
 </BaseLayout>
