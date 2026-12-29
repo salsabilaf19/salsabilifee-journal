@@ -2,6 +2,8 @@ backend:
   name: github
   repo: salsabilaf19/salsabilifee-journal
   branch: main
+  base_url: https://salsabilifee-journal.vercel.app
+  auth_endpoint: api/auth
 
 media_folder: public/images/journal
 public_folder: /images/journal
