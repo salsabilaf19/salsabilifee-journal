@@ -1,0 +1,235 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+
+const currentLang = getLangFromUrl(Astro.url);
+const pathname = Astro.url.pathname;
+
+// Hapus prefix /id jika sedang berada di halaman Indonesia
+const basePath = pathname.startsWith('/id')
+  ? pathname.replace(/^\/id/, '') || '/'
+  : pathname;
+
+const enUrl = basePath;
+const idUrl = basePath === '/' ? '/id' : `/id${basePath}`;
+
+const languages = [
+  {
+    code: 'en',
+    label: 'ENGLISH',
+    url: enUrl,
+    // SVG Bendera UK/English sederhana agar tajam di semua device
+    flag: `<svg viewBox="0 0 60 30" width="20" height="14" aria-hidden="true"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4" clip-path="url(#s)"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>`,
+  },
+  {
+    code: 'id',
+    label: 'INDONESIA',
+    url: idUrl,
+    // SVG Bendera Merah Putih
+    flag: `<svg viewBox="0 0 3 2" width="20" height="14" aria-hidden="true"><rect width="3" height="2" fill="#FFFFFF"/><rect width="3" height="1" fill="#CE1126"/></svg>`,
+  },
+];
+
+const activeLanguage = languages.find((l) => l.code === currentLang) || languages[0];
+---
+
+<div class="lang-dropdown" id="langDropdown">
+  <!-- Tombol Pil Utama -->
+  <button
+    type="button"
+    class="lang-trigger"
+    id="langTrigger"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-label="Choose language"
+  >
+    <span class="flag-icon" set:html={activeLanguage.flag} />
+    <span class="caret" aria-hidden="true">
+      <svg viewBox="0 0 12 12" width="10" height="10">
+        <path d="M2.5 4.5L6 8L9.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Menu Dropdown -->
+  <ul class="lang-menu" id="langMenu" role="menu">
+    {languages.map((lang) => {
+      const isActive = lang.code === currentLang;
+      return (
+        <li role="none">
+          <a
+            href={lang.url}
+            class={`lang-option ${isActive ? 'active' : ''}`}
+            role="menuitem"
+          >
+            <span class="option-left">
+              <span class="flag-icon" set:html={lang.flag} />
+              <span class="lang-label">{lang.label}</span>
+            </span>
+            {isActive && (
+              <svg class="check-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path d="M16.704 5.29a1 1 0 0 1 .006 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.29-7.29a1 1 0 0 1 1.414-.006z" fill="currentColor" />
+              </svg>
+            )}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<script>
+  function setupLangDropdown() {
+    const dropdown = document.getElementById('langDropdown');
+    const trigger = document.getElementById('langTrigger');
+    const menu = document.getElementById('langMenu');
+
+    if (!dropdown || !trigger || !menu) return;
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Tutup dropdown saat klik di luar area
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target as Node)) {
+        dropdown.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Tutup dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  setupLangDropdown();
+  document.addEventListener('astro:after-swap', setupLangDropdown);
+</script>
+
+<style>
+  .lang-dropdown {
+    position: relative;
+    display: inline-block;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* Tombol Pil */
+  .lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    background: #ffffff;
+    border: 1px solid #eceef2;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    color: #3f4364;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .lang-trigger:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+    border-color: #dcdfe6;
+  }
+
+  .flag-icon {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  }
+
+  .caret {
+    display: inline-flex;
+    transition: transform 0.2s ease;
+  }
+
+  .lang-dropdown.open .caret {
+    transform: rotate(180deg);
+  }
+
+  /* Kartu Dropdown */
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 175px;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: #ffffff;
+    border: 1px solid #f0f1f5;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 100;
+  }
+
+  .lang-dropdown.open .lang-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .lang-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #2d3142;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background-color 0.15s ease;
+  }
+
+  .lang-option:hover {
+    background-color: #f6f7fa;
+  }
+
+  .option-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  /* Centang hijau seperti di referensi */
+  .check-icon {
+    color: #2e8b57;
+    flex-shrink: 0;
+  }
+
+  /* Dark Mode untuk LanguagePicker */
+  :global(html.dark) .lang-trigger {
+    background: #161b22;
+    border-color: #30363d;
+    color: #e6edf3;
+  }
+
+  :global(html.dark) .lang-menu {
+    background: #161b22;
+    border-color: #30363d;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  :global(html.dark) .lang-option {
+    color: #e6edf3;
+  }
+
+  :global(html.dark) .lang-option:hover {
+    background-color: #21262d;
+  }
+</style>

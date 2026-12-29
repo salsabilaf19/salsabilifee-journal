@@ -1,0 +1,105 @@
+---
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const aboutHref = lang === 'id' ? '/id/about' : '/about';
+const workHref = lang === 'id' ? '/id/work-with-me' : '/work-with-me';
+
+const content = lang === 'id'
+  ? {
+      bio: 'Salsabila — AI software engineer & penulis esai perjalanan berbasis di Bali, menulis tentang iman, budaya, dan hidup di antara persinggahan.',
+      aboutLabel: 'Tentang saya',
+      workLabel: 'Kolaborasi',
+    }
+  : {
+      bio: 'Salsabila — AI software engineer & travel essayist based in Bali, writing on faith, culture, and life between places.',
+      aboutLabel: 'About me',
+      workLabel: 'Collaborate',
+    };
+---
+
+<aside class="author-strip" aria-label="About the author">
+  <div class="avatar-placeholder" aria-hidden="true">S</div>
+  <!-- Jika foto sudah siap, taruh di public/images/salsa.jpg lalu uncomment baris di bawah: -->
+  <!-- <img src="/images/salsa.jpg" alt="Salsabila" class="avatar-img" /> -->
+
+  <div class="author-info">
+    <p class="author-bio">{content.bio}</p>
+    <div class="author-links">
+      <a href={aboutHref}>{content.aboutLabel} →</a>
+      <a href={workHref}>{content.workLabel} →</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .author-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-top: 48px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+  }
+
+  .avatar-placeholder,
+  .avatar-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    background-color: #f3f4f6;
+    color: #1f2328;
+    border: 1px solid var(--border-color, #e5e7eb);
+  }
+
+  .avatar-img {
+    object-fit: cover;
+  }
+
+  .author-bio {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-muted, #4b5563);
+  }
+
+  .author-links {
+    display: flex;
+    gap: 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .author-links a {
+    text-decoration: none;
+    color: var(--text-main, #1f2328);
+  }
+
+  .author-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  :global(html.dark) .avatar-placeholder {
+    background-color: #161b22;
+    color: #e6edf3;
+    border-color: #30363d;
+  }
+
+  @media (max-width: 520px) {
+    .author-strip {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
