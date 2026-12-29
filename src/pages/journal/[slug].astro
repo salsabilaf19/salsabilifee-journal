@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<BaseLayout title={`${post.data.title} — Salsa Journal`} description={post.data.excerpt}>
+<BaseLayout title={`${post.data.title} — Nomad Meridian by Salsa`} description={post.data.excerpt}>
   <article>
     <small style="color:#6b7280;">{post.data.date} · {post.data.region} · {post.data.category}</small>
     <h1 style="font-size:2.1rem; margin:8px 0 16px;">{post.data.title}</h1>
