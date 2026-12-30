@@ -4,8 +4,8 @@ excerpt: |
   December 29, 2026.
 category: Diversity
 region: Indonesia
-date: "2026-12-22"
-coverUrl: https://res.cloudinary.com/demo/image/upload/w_1200/sample.jpg
+date: 2026-12-22
+coverUrl: /images/journal/whatsapp-image-2026-12-30-at-12.30.14-pm.jpeg
 draft: false
 ---
 
