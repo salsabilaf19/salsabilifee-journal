@@ -1,5 +1,6 @@
 ---
 title: It's been ages since I last crossed the sea by ferry!
+slug: crossing-to-bali-alone
 excerpt: |
   December 29, 2026.
 category: Travel & Journeys
