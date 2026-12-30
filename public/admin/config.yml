@@ -24,6 +24,12 @@ collections:
     sort: date:desc
     fields:
       - { name: title, label: Judul, widget: string }
+      - name: slug
+        label: URL Slug (opsional)
+        widget: string
+        required: false
+        hint: "Kosongkan untuk pakai nama file. Contoh: crossing-to-bali-alone"
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Gunakan huruf kecil, angka, dan tanda hubung (-)']
       - { name: excerpt, label: Ringkasan, widget: text }
       - name: category
         label: Kategori

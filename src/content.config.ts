@@ -18,6 +18,7 @@ const journal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
   schema: z.object({
     title: z.string(),
+    slug: z.string().optional(),
     excerpt: z.string(),
     category: z.enum(JOURNAL_CATEGORIES),
     region: z.enum(['Indonesia', 'Asia', 'Europe', 'World']),
