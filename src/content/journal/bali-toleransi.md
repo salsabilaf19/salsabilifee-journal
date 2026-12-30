@@ -1,11 +1,13 @@
 ---
-title: Merantau Pertama Kali ke Bali
-excerpt: Bagaimana ruang publik dan tradisi lokal merawat dialog antarwarga.
+title: It's been ages since I last crossed the sea by ferry!
+excerpt: |
+  December 29, 2026.
 category: Diversity
 region: Indonesia
-date: "2026-12-22"
-coverUrl: https://res.cloudinary.com/demo/image/upload/w_1200/sample.jpg
+date: 2026-12-22
+coverUrl: /images/journal/whatsapp-image-2026-12-30-at-12.30.14-pm.jpeg
 draft: false
 ---
 
-Tuliskan cerita pembuka, observasi lapangan, dan tips etika berkunjung di sini.
+
+This is my first time crossing between islands on a boat completely on my own. Along the way, I met so many people from different parts of Java, and even some travelers from abroad. Yes, I’m crossing this channel to start a new life in Bali. Technically, this isn't my first time leaving Java, but Bali is the farthest place I’ve ever moved to. With very little time to prepare, I had to leave my family behind.
