@@ -7,6 +7,7 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 interface Props {
   title: string;
   description?: string;
+  translationSource?: "en" | "id";
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -18,11 +19,12 @@ const workHref = lang === "id" ? "/id/work-with-me" : "/work-with-me";
 const {
   title,
   description = "A personal travel & culture journal by Salsabila.",
+  translationSource = lang === "id" && /^\/id\/(journal|admin)(\/|$)/.test(Astro.url.pathname) ? "en" : lang,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-translation-source={translationSource}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -112,6 +114,10 @@ const {
     </footer>
 
     <script>
+      import { setupAutomaticTranslation } from "../i18n/auto-translate";
+
+      setupAutomaticTranslation();
+
       function setupMobileNav() {
         const toggle = document.getElementById("mobileMenuToggle");
         const drawer = document.getElementById("mobileDrawer");

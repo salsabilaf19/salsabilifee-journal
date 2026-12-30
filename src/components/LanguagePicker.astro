@@ -1,16 +1,9 @@
 ---
-import { getLangFromUrl } from '../i18n/utils';
+import { getLangFromUrl, getLocalizedPath } from '../i18n/utils';
 
 const currentLang = getLangFromUrl(Astro.url);
-const pathname = Astro.url.pathname;
-
-// Hapus prefix /id jika sedang berada di halaman Indonesia
-const basePath = pathname.startsWith('/id')
-  ? pathname.replace(/^\/id/, '') || '/'
-  : pathname;
-
-const enUrl = basePath;
-const idUrl = basePath === '/' ? '/id' : `/id${basePath}`;
+const enUrl = getLocalizedPath(Astro.url.pathname, 'en');
+const idUrl = getLocalizedPath(Astro.url.pathname, 'id');
 
 const languages = [
   {

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPostSlug } from '../../i18n/slug';
 
 const posts = (await getCollection('journal', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.localeCompare(a.data.date));
@@ -23,7 +24,7 @@ const posts = (await getCollection('journal', ({ data }) => !data.draft))
         <div style="padding:14px;">
           <small style="color:#6b7280;">{post.data.region} · {post.data.category}</small>
           <h2 style="font-size:1.05rem; margin:6px 0;">
-            <a href={`/journal/${post.id}`} style="text-decoration:none; color:inherit;">{post.data.title}</a>
+            <a href={`/journal/${getPostSlug(post)}`} style="text-decoration:none; color:inherit;">{post.data.title}</a>
           </h2>
           <p style="font-size:0.9rem; color:#4b5563; margin:0;">{post.data.excerpt}</p>
         </div>
