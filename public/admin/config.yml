@@ -25,10 +25,20 @@ collections:
     fields:
       - { name: title, label: Judul, widget: string }
       - { name: excerpt, label: Ringkasan, widget: text }
-      - name: category
+     - name: category
         label: Kategori
         widget: select
-        options: [Culture, Religion, Diversity, "City Guide"]
+        options:
+          - Culture
+          - Faith & Spirituality
+          - Diversity
+          - Travel & Journeys
+          - Life Abroad
+          - City Guide
+          - Food & Culinary
+          - Reflections
+          - History & Heritage
+          - Nature & Slow Travel
       - { name: region, label: Wilayah, widget: select, options: [Indonesia, Asia, Europe, World] }
       - { name: date, label: Tanggal terbit, widget: date, format: "YYYY-MM-DD" }
       - { name: coverUrl, label: Gambar sampul, widget: image }
