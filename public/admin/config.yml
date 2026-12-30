@@ -29,10 +29,7 @@ collections:
         label: Kategori
         widget: select
         options: [Culture, Religion, Diversity, "City Guide"]
-      - name: region
-        label: Wilayah
-        widget: select
-        options: [Indonesia, Asia, Europe, World]
+      - { name: region, label: Wilayah, widget: select, options: [Indonesia, Asia, Europe, World] }
       - { name: date, label: Tanggal terbit, widget: date, format: "YYYY-MM-DD" }
       - { name: coverUrl, label: Gambar sampul, widget: image }
       - { name: draft, label: Simpan sebagai draft, widget: boolean, default: false, required: false }

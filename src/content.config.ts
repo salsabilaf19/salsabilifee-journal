@@ -9,7 +9,7 @@ const journal = defineCollection({
     category: z.enum(['Culture', 'Religion', 'Diversity', 'City Guide']),
     region: z.enum(['Indonesia', 'Asia', 'Europe', 'World']),
     date: z.coerce.string(),
-    coverUrl: z.string().url(),
+    coverUrl: z.string().min(1),
     draft: z.boolean().default(false),
   }),
 });
