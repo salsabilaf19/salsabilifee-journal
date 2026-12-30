@@ -1,31 +1,53 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatJournalDate } from '../i18n/date';
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatJournalDate } from "../i18n/date";
 
-
-const posts = (await getCollection('journal', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+const posts = (await getCollection("journal", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.localeCompare(a.data.date),
+);
 ---
+
 <BaseLayout title="Nomad Meridian — Culture, Diversity & Travel">
   <section style="margin-bottom:28px;">
-    <h1 style="font-size:2rem; margin:0 0 8px;">Culture, Faith & Diversity Notes</h1>
+    <h1 style="font-size:2rem; margin:0 0 8px;">
+      Culture, Faith & Diversity Notes
+    </h1>
     <p style="color:#4b5563; margin:0;">
-      A personal travel journal on culture, faith, and life between places—open for shared stories with fellow travelers as well as collaborations with destinations, hotels, and tourism boards (2027).
+      A personal travel journal on culture, faith, and life between places—open
+      for shared stories with fellow travelers as well as collaborations with
+      destinations, hotels, and tourism boards (2027).
     </p>
-    </section>
+  </section>
 
   <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px;">
     {posts.map((post) => (
-      <article style="border:1px solid #e5e7eb; border-radius:10px; overflow:hidden;">
-        <p>{formatJournalDate(post.data.date, 'short')} · {post.data.region} · {post.data.category}</p>
-        <img src={post.data.coverUrl} alt={post.data.title} style="width:100%; height:150px; object-fit:cover;" />
+      <article style="border:1px solid var(--border-color); border-radius:12px; overflow:hidden; background:var(--bg-card);">
+        <img
+          src={post.data.coverUrl}
+          alt={post.data.title}
+          style="width:100%; height:150px; object-fit:cover; display:block;"
+        />
         <div style="padding:14px;">
-          <small style="color:#6b7280;">{post.data.region} · {post.data.category}</small>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <small style="color:var(--text-subtle); font-size:0.78rem;">
+              {formatJournalDate(post.data.date, "short")} · {post.data.region}
+            </small>
+            <span style="font-size:0.72rem; font-weight:500; padding:2px 8px; border-radius:999px; border:1px solid var(--border-color); color:var(--accent); white-space:nowrap;">
+              {post.data.category}
+            </span>
+          </div>
           <h2 style="font-size:1.05rem; margin:6px 0;">
-            <a href={`/journal/${post.id}`} style="text-decoration:none; color:inherit;">{post.data.title}</a>
+            <a
+              href={`/journal/${post.id}`}
+              style="text-decoration:none; color:inherit;"
+            >
+              {post.data.title}
+            </a>
           </h2>
-          <p style="font-size:0.9rem; color:#4b5563; margin:0;">{post.data.excerpt}</p>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+            {post.data.excerpt}
+          </p>
         </div>
       </article>
     ))}
