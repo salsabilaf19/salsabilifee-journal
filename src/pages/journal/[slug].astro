@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatJournalDate } from '../../i18n/date';
 
 export async function getStaticPaths() {
   const posts = await getCollection('journal', ({ data }) => !data.draft);
@@ -15,7 +16,9 @@ const { Content } = await render(post);
 ---
 <BaseLayout title={`${post.data.title} — Nomad Meridian by Salsa`} description={post.data.excerpt}>
   <article>
-    <small style="color:#6b7280;">{post.data.date} · {post.data.region} · {post.data.category}</small>
+    <small style="color:#6b7280;">
+      {formatJournalDate(post.data.date, 'long')} · {post.data.region} · {post.data.category}
+    </small>
     <h1 style="font-size:2.1rem; margin:8px 0 16px;">{post.data.title}</h1>
     <img src={post.data.coverUrl} alt={post.data.title} style="width:100%; max-height:380px; object-fit:cover; border-radius:10px; margin-bottom:24px;" />
     <div style="line-height:1.75; font-size:1.05rem;">
