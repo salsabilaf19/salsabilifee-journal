@@ -20,12 +20,12 @@ collections:
     slug: "{{slug}}"
     extension: md
     format: frontmatter
-    summary: "{{title}} · {{date}} · {{category}}"
+    summary: "{{date}} · {{region}} · {{category}} — {{title}}"
     sort: date:desc
     fields:
       - { name: title, label: Judul, widget: string }
       - { name: excerpt, label: Ringkasan, widget: text }
-     - name: category
+      - name: category
         label: Kategori
         widget: select
         options:
