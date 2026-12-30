@@ -1,8 +1,8 @@
 ---
-import LanguagePicker from '../components/LanguagePicker.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import AuthorStrip from '../components/AuthorStrip.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import LanguagePicker from "../components/LanguagePicker.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import AuthorStrip from "../components/AuthorStrip.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 interface Props {
   title: string;
@@ -11,15 +11,16 @@ interface Props {
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const homeHref = lang === 'id' ? '/id' : '/';
-const aboutHref = lang === 'id' ? '/id/about' : '/about';
-const workHref = lang === 'id' ? '/id/work-with-me' : '/work-with-me';
+const homeHref = lang === "id" ? "/id" : "/";
+const aboutHref = lang === "id" ? "/id/about" : "/about";
+const workHref = lang === "id" ? "/id/work-with-me" : "/work-with-me";
 
 const {
   title,
-  description = 'A personal travel & culture journal by Salsabila.',
+  description = "A personal travel & culture journal by Salsabila.",
 } = Astro.props;
 ---
+
 <!doctype html>
 <html lang={lang}>
   <head>
@@ -29,10 +30,12 @@ const {
     <title>{title}</title>
 
     <script is:inline>
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add("dark");
       }
     </script>
   </head>
@@ -46,9 +49,15 @@ const {
         </a>
 
         <nav class="nav-capsule" aria-label="Primary">
-          <a href={homeHref} class="nav-link">{t('nav.stories')}</a>
-          <a href={aboutHref} class="nav-link">{t('nav.about')}</a>
-          <a href={workHref} class="nav-link">{t('nav.work')}</a>
+          <a href={homeHref} class="nav-link">
+            {t("nav.stories")}
+          </a>
+          <a href={aboutHref} class="nav-link">
+            {t("nav.about")}
+          </a>
+          <a href={workHref} class="nav-link">
+            {t("nav.work")}
+          </a>
         </nav>
 
         <div class="nav-actions">
@@ -60,9 +69,19 @@ const {
             id="mobileMenuToggle"
             aria-expanded="false"
             aria-controls="mobileDrawer"
-            aria-label={lang === 'id' ? 'Buka menu navigasi' : 'Open navigation menu'}
+            aria-label={
+              lang === "id" ? "Buka menu navigasi" : "Open navigation menu"
+            }
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
               <line x1="4" y1="7" x2="20" y2="7"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
               <line x1="4" y1="17" x2="20" y2="17"></line>
@@ -72,9 +91,15 @@ const {
       </div>
 
       <div class="mobile-drawer" id="mobileDrawer" hidden>
-        <a href={homeHref} class="drawer-link">{t('nav.stories')}</a>
-        <a href={aboutHref} class="drawer-link">{t('nav.about')}</a>
-        <a href={workHref} class="drawer-link">{t('nav.work')}</a>
+        <a href={homeHref} class="drawer-link">
+          {t("nav.stories")}
+        </a>
+        <a href={aboutHref} class="drawer-link">
+          {t("nav.about")}
+        </a>
+        <a href={workHref} class="drawer-link">
+          {t("nav.work")}
+        </a>
       </div>
     </header>
 
@@ -88,31 +113,34 @@ const {
 
     <script>
       function setupMobileNav() {
-        const toggle = document.getElementById('mobileMenuToggle');
-        const drawer = document.getElementById('mobileDrawer');
+        const toggle = document.getElementById("mobileMenuToggle");
+        const drawer = document.getElementById("mobileDrawer");
         if (!toggle || !drawer) return;
 
-        toggle.addEventListener('click', (e) => {
+        toggle.addEventListener("click", (e) => {
           e.stopPropagation();
-          const willOpen = drawer.hasAttribute('hidden');
+          const willOpen = drawer.hasAttribute("hidden");
           if (willOpen) {
-            drawer.removeAttribute('hidden');
+            drawer.removeAttribute("hidden");
           } else {
-            drawer.setAttribute('hidden', '');
+            drawer.setAttribute("hidden", "");
           }
-          toggle.setAttribute('aria-expanded', String(willOpen));
+          toggle.setAttribute("aria-expanded", String(willOpen));
         });
 
-        document.addEventListener('click', (e) => {
-          if (!drawer.contains(e.target as Node) && !toggle.contains(e.target as Node)) {
-            drawer.setAttribute('hidden', '');
-            toggle.setAttribute('aria-expanded', 'false');
+        document.addEventListener("click", (e) => {
+          if (
+            !drawer.contains(e.target as Node) &&
+            !toggle.contains(e.target as Node)
+          ) {
+            drawer.setAttribute("hidden", "");
+            toggle.setAttribute("aria-expanded", "false");
           }
         });
       }
 
       setupMobileNav();
-      document.addEventListener('astro:after-swap', setupMobileNav);
+      document.addEventListener("astro:after-swap", setupMobileNav);
     </script>
 
     <style is:global>
@@ -138,7 +166,9 @@ const {
         --accent: #2dd4bf;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -149,7 +179,9 @@ const {
         padding: 20px 18px 40px;
         background-color: var(--bg-page);
         color: var(--text-main);
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
       }
 
       .site-header {
@@ -216,7 +248,9 @@ const {
         padding: 6px 12px;
         border-radius: 999px;
         white-space: nowrap;
-        transition: background-color 0.15s ease, color 0.15s ease;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
       }
 
       .nav-link:hover {
