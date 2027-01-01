@@ -1,5 +1,5 @@
 ---
-title: Two Faiths, One Quiet Moment
+title: Same Sky, Different Prayers
 slug: matur-piuning
 excerpt: Before our early New Year party wrapped up the year, I witnessed matur
   piuning for the very first time. This is a quiet note on respect, curiosity,
