@@ -11,7 +11,7 @@ draft: false
 ---
 Thursday, December 31, 2026
 
-Yesterday was my last day of work in 2026 at my new office. In the morning, I had a quick chat with a Balinese coworker and asked if it would be okay to upload a photo of our Hindu colleagues doing *matur piuning* in my personal journal. Thankfully, he said it was totally fine.
+Yesterday was the last day of work in 2026 at my new office. In the morning, I had a quick chat with a Balinese coworker and asked if it would be okay to upload a photo of our Hindu colleagues doing *matur piuning* in my personal journal. Thankfully, he said it was totally fine.
 
 Before anything else, I want to be clear that I'm not writing this to promote any particular religion. I truly believe everyone has the right to choose their own faith, and that whatever is genuinely meant for us as humans will always find its way. As for me, I am deeply grateful and happy to embrace Islam wholeheartedly as my path and purpose until the very end.
 
